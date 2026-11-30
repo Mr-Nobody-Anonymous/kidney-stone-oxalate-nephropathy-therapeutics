@@ -1,5 +1,7 @@
 # Scientific Computing & Modeling
-numpy>=1.26.0
+# Tested with Python 3.11; RDKit output (conformers/SDFs) is version-sensitive,
+# so pin major versions for exact reproduction. See SOLUTION_REPORT.md.
+numpy>=1.26.0,<3
 scipy>=1.12.0
 pandas>=2.0.0
 matplotlib>=3.8.0
@@ -10,6 +12,6 @@ rdkit>=2023.09.0
 # Testing & Verification
 pytest>=8.0.0
 
-# Network & Utilities
+# Network & Utilities (only for download_and_generate_references.py)
 requests>=2.31.0
 urllib3>=2.0.0

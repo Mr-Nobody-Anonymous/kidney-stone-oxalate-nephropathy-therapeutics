@@ -37,5 +37,5 @@ out=dict(label='BGOX-1',status='proposed complete small receptor module; no synt
  conformers=rows,conformer_distance_range_A=[min(r['guanidinium_carbon_distance_A'] for r in rows),max(r['guanidinium_carbon_distance_A'] for r in rows)],
  limitation='MMFF calculations are isolated-molecule geometry exploration, not a binding simulation or predictive ranking. No claimed novelty or connection to the passing 80% simulation specification.')
 (P/'BGOX-1_design.json').write_text(json.dumps(out,indent=2))
-(P/'BGOX-1.smiles').write_text(canonical+' BGOX-1_hypothetical_module\n')
+(P/'BGOX-1.smiles').write_text(canonical+'\n# BGOX-1_hypothetical_module — proposed dicationic receptor module, NOT validated medicine.\n# Line 1 is the canonical SMILES (C16H30N6O4+2). Lines starting with # are comments.\n# Fixed dication representation; pH-dependent speciation not computed.\n')
 print(json.dumps({k:v for k,v in out.items() if k!='conformers'},indent=2))
