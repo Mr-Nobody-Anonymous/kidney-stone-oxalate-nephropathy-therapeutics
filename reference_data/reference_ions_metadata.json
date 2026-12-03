@@ -30,8 +30,9 @@
   "Sevelamer Active Unit (PAA Hydrochloride)": {
     "file": "sevelamer_active_unit.sdf",
     "smiles": "C(C[NH3+])CC[NH3+].[Cl-].[Cl-]",
-    "formal_charge": 2,
+    "formal_charge": 0,
     "role": "Clinical Phosphate/Oxalate Binder Comparator",
-    "target_concentration_mM": "N/A"
+    "target_concentration_mM": "N/A",
+    "charge_note": "Net 0 in SDF: dication (+2) + 2x chloride (-1 each). Cation alone is +2."
   }
 }

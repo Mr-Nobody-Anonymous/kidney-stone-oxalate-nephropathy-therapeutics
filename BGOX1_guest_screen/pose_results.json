@@ -14,9 +14,9 @@
       "guest_smiles": "O=C([O-])C(=O)[O-]",
       "guest_formal_charge": -2,
       "poses": 96000,
-      "clash_free": 21393,
-      "both_arm_proximity": 1152,
-      "distinct_acceptor_both_arm_proximity": 1080,
+      "clash_free": 23815,
+      "both_arm_proximity": 1004,
+      "distinct_acceptor_both_arm_proximity": 950,
       "host_conformers_with_some_two_arm_pose": 24,
       "host_conformers_screened": 24
     },
@@ -24,9 +24,9 @@
       "guest_smiles": "O=P([O-])([O-])O",
       "guest_formal_charge": -2,
       "poses": 96000,
-      "clash_free": 23170,
-      "both_arm_proximity": 1112,
-      "distinct_acceptor_both_arm_proximity": 1067,
+      "clash_free": 25651,
+      "both_arm_proximity": 965,
+      "distinct_acceptor_both_arm_proximity": 914,
       "host_conformers_with_some_two_arm_pose": 23,
       "host_conformers_screened": 24
     },
@@ -34,9 +34,9 @@
       "guest_smiles": "O=S(=O)([O-])[O-]",
       "guest_formal_charge": -2,
       "poses": 96000,
-      "clash_free": 23908,
-      "both_arm_proximity": 1076,
-      "distinct_acceptor_both_arm_proximity": 1036,
+      "clash_free": 26422,
+      "both_arm_proximity": 938,
+      "distinct_acceptor_both_arm_proximity": 892,
       "host_conformers_with_some_two_arm_pose": 24,
       "host_conformers_screened": 24
     },
@@ -44,8 +44,8 @@
       "guest_smiles": "O=C([O-])CC(O)(CC(=O)[O-])C(=O)[O-]",
       "guest_formal_charge": -3,
       "poses": 96000,
-      "clash_free": 7324,
-      "both_arm_proximity": 1178,
+      "clash_free": 8967,
+      "both_arm_proximity": 1192,
       "distinct_acceptor_both_arm_proximity": 1144,
       "host_conformers_with_some_two_arm_pose": 24,
       "host_conformers_screened": 24
@@ -54,10 +54,10 @@
       "guest_smiles": "[Cl-]",
       "guest_formal_charge": -1,
       "poses": 96000,
-      "clash_free": 44098,
-      "both_arm_proximity": 379,
+      "clash_free": 45583,
+      "both_arm_proximity": 278,
       "distinct_acceptor_both_arm_proximity": 0,
-      "host_conformers_with_some_two_arm_pose": 12,
+      "host_conformers_with_some_two_arm_pose": 11,
       "host_conformers_screened": 24
     }
   }

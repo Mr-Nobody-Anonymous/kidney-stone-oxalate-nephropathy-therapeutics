@@ -12,187 +12,187 @@
     {
       "conformer_id": 0,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -291.4807355587464,
-      "guanidinium_carbon_distance_A": 9.315551698630316
+      "MMFF_energy_kcal_mol": -268.1261926849463,
+      "guanidinium_carbon_distance_A": 9.102127529141713
     },
     {
       "conformer_id": 1,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -261.94274666611045,
-      "guanidinium_carbon_distance_A": 9.424502027288204
+      "MMFF_energy_kcal_mol": -282.7397253047019,
+      "guanidinium_carbon_distance_A": 9.556102197284
     },
     {
       "conformer_id": 2,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -279.8004675496343,
-      "guanidinium_carbon_distance_A": 9.510403216473655
+      "MMFF_energy_kcal_mol": -263.90130512452475,
+      "guanidinium_carbon_distance_A": 8.403963631573882
     },
     {
       "conformer_id": 3,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -285.6044870345678,
-      "guanidinium_carbon_distance_A": 9.04224247591978
+      "MMFF_energy_kcal_mol": -283.8130871664259,
+      "guanidinium_carbon_distance_A": 8.985468853140041
     },
     {
       "conformer_id": 4,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -277.34486915516413,
-      "guanidinium_carbon_distance_A": 8.479691215668032
+      "MMFF_energy_kcal_mol": -77.65518204914395,
+      "guanidinium_carbon_distance_A": 8.217719766384858
     },
     {
       "conformer_id": 5,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -260.5899083213608,
-      "guanidinium_carbon_distance_A": 9.408681890558244
+      "MMFF_energy_kcal_mol": -281.80456013421076,
+      "guanidinium_carbon_distance_A": 9.306900964124702
     },
     {
       "conformer_id": 6,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -278.9546040043608,
-      "guanidinium_carbon_distance_A": 9.121168939091117
+      "MMFF_energy_kcal_mol": -278.9546021282033,
+      "guanidinium_carbon_distance_A": 9.121088076590642
     },
     {
       "conformer_id": 7,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -260.99142896678336,
-      "guanidinium_carbon_distance_A": 8.530970766362605
+      "MMFF_energy_kcal_mol": -264.4740448947485,
+      "guanidinium_carbon_distance_A": 9.02006681568914
     },
     {
       "conformer_id": 8,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -287.3549229367705,
-      "guanidinium_carbon_distance_A": 9.04752907322544
+      "MMFF_energy_kcal_mol": -287.35492990143035,
+      "guanidinium_carbon_distance_A": 9.047307678237642
     },
     {
       "conformer_id": 9,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -256.7910029296372,
-      "guanidinium_carbon_distance_A": 9.237170099833167
+      "MMFF_energy_kcal_mol": -274.97267148864375,
+      "guanidinium_carbon_distance_A": 7.974941488313472
     },
     {
       "conformer_id": 10,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -258.8452060513535,
-      "guanidinium_carbon_distance_A": 9.134932248958897
+      "MMFF_energy_kcal_mol": -265.5550987383632,
+      "guanidinium_carbon_distance_A": 9.267038479301176
     },
     {
       "conformer_id": 11,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -270.87051213087767,
-      "guanidinium_carbon_distance_A": 8.890243795561304
+      "MMFF_energy_kcal_mol": -265.6917055576414,
+      "guanidinium_carbon_distance_A": 9.29388729545263
     },
     {
       "conformer_id": 12,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -257.33464224800497,
-      "guanidinium_carbon_distance_A": 8.808138766657315
+      "MMFF_energy_kcal_mol": -278.6557762106183,
+      "guanidinium_carbon_distance_A": 9.097790469141273
     },
     {
       "conformer_id": 13,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -279.154899863605,
-      "guanidinium_carbon_distance_A": 9.248958543802011
+      "MMFF_energy_kcal_mol": -282.0033434814657,
+      "guanidinium_carbon_distance_A": 9.561274088579793
     },
     {
       "conformer_id": 14,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -269.1512687110092,
-      "guanidinium_carbon_distance_A": 9.489109964298267
+      "MMFF_energy_kcal_mol": -269.42939588943165,
+      "guanidinium_carbon_distance_A": 9.317817444103767
     },
     {
       "conformer_id": 15,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -276.6817622341224,
-      "guanidinium_carbon_distance_A": 9.467892906322025
+      "MMFF_energy_kcal_mol": -274.27206284805936,
+      "guanidinium_carbon_distance_A": 9.13858058876415
     },
     {
       "conformer_id": 16,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -266.6885925701391,
-      "guanidinium_carbon_distance_A": 9.508226968346566
+      "MMFF_energy_kcal_mol": -287.98586903661476,
+      "guanidinium_carbon_distance_A": 9.352684062316433
     },
     {
       "conformer_id": 17,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -265.8747108858412,
-      "guanidinium_carbon_distance_A": 9.548029062621927
+      "MMFF_energy_kcal_mol": -281.4947835916352,
+      "guanidinium_carbon_distance_A": 9.2708030758169
     },
     {
       "conformer_id": 18,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -261.8397351078414,
-      "guanidinium_carbon_distance_A": 8.164557384280384
+      "MMFF_energy_kcal_mol": -289.5602127612297,
+      "guanidinium_carbon_distance_A": 9.28913897774017
     },
     {
       "conformer_id": 19,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -284.7784661032981,
-      "guanidinium_carbon_distance_A": 8.896350133610717
+      "MMFF_energy_kcal_mol": -290.0486074314843,
+      "guanidinium_carbon_distance_A": 8.453759584936059
     },
     {
       "conformer_id": 20,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -276.0887864608035,
-      "guanidinium_carbon_distance_A": 9.122441056082346
+      "MMFF_energy_kcal_mol": -279.8952399619895,
+      "guanidinium_carbon_distance_A": 8.840792347551831
     },
     {
       "conformer_id": 21,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -264.2148128086003,
-      "guanidinium_carbon_distance_A": 8.52469035439078
+      "MMFF_energy_kcal_mol": -283.60336799543205,
+      "guanidinium_carbon_distance_A": 9.319734110581823
     },
     {
       "conformer_id": 22,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -278.5437613853877,
-      "guanidinium_carbon_distance_A": 8.465457857691183
+      "MMFF_energy_kcal_mol": -286.79657320879073,
+      "guanidinium_carbon_distance_A": 8.545343120124297
     },
     {
       "conformer_id": 23,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -262.14418724674493,
-      "guanidinium_carbon_distance_A": 9.309281120854271
+      "MMFF_energy_kcal_mol": -277.95502740293614,
+      "guanidinium_carbon_distance_A": 8.97075542317428
     },
     {
       "conformer_id": 24,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -279.0826477528521,
-      "guanidinium_carbon_distance_A": 9.073214588512103
+      "MMFF_energy_kcal_mol": -283.47633802455863,
+      "guanidinium_carbon_distance_A": 9.326911701557059
     },
     {
       "conformer_id": 25,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -264.9986155886881,
-      "guanidinium_carbon_distance_A": 9.014318290613762
+      "MMFF_energy_kcal_mol": -271.2184170250354,
+      "guanidinium_carbon_distance_A": 8.073841977669813
     },
     {
       "conformer_id": 26,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -265.4773974285075,
-      "guanidinium_carbon_distance_A": 9.190430544586002
+      "MMFF_energy_kcal_mol": -284.5934341285352,
+      "guanidinium_carbon_distance_A": 9.23001187907688
     },
     {
       "conformer_id": 27,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -289.4602928499232,
-      "guanidinium_carbon_distance_A": 9.08270486805692
+      "MMFF_energy_kcal_mol": -281.4713099205344,
+      "guanidinium_carbon_distance_A": 8.732048695142176
     },
     {
       "conformer_id": 28,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -274.4188589484356,
-      "guanidinium_carbon_distance_A": 9.408858248930493
+      "MMFF_energy_kcal_mol": -270.36166336183237,
+      "guanidinium_carbon_distance_A": 8.904329113598457
     },
     {
       "conformer_id": 29,
       "optimization_status": 0,
-      "MMFF_energy_kcal_mol": -264.40091465137243,
-      "guanidinium_carbon_distance_A": 9.007613031159329
+      "MMFF_energy_kcal_mol": -261.7865818151025,
+      "guanidinium_carbon_distance_A": 9.458741170797186
     }
   ],
   "conformer_distance_range_A": [
-    8.164557384280384,
-    9.548029062621927
+    7.974941488313472,
+    9.561274088579793
   ],
   "limitation": "MMFF calculations are isolated-molecule geometry exploration, not a binding simulation or predictive ranking. No claimed novelty or connection to the passing 80% simulation specification."
 }
