@@ -6,7 +6,7 @@
 [![Mechanism: Gut-Restricted Oxalate Sequestration](https://img.shields.io/badge/Mechanism-Intestinal%20Oxalate%20Sequestering%20Polymer-green.svg)](#)
 [![Methodology: Molecular Modeling & Monte Carlo Sweep](https://img.shields.io/badge/Methods-RDKit%20%7C%20MMFF%20%7C%20Monte%20Carlo%20Kinetics-darkviolet.svg)](#)
 [![Status: In Silico Only](https://img.shields.io/badge/Status-In%20Silico%20Only%20%E2%80%94%20Not%20a%20Therapeutic-orange.svg)](#15-scientific--medical-disclaimer)
-[![Tests: 22](https://img.shields.io/badge/Tests-22%20passing-brightgreen.svg)](#13-reproducibility--verification)
+[![Tests: 25](https://img.shields.io/badge/Tests-25%20passing-brightgreen.svg)](#13-reproducibility--verification)
 
 > **What this repository actually shows (read this first).**
 > A stoichiometric gut-restricted oxalate **binder** is not a viable route to a
@@ -18,7 +18,10 @@
 > reduction — exactly what the real reloxaliase programme measured (22.6%,
 > URIROX-1) and why its phase 3 (URIROX-2) was terminated for futility.
 > The one mechanism that survives every stress case in `cycle7/` is the
-> **combination**: a binder *plus* an enzyme. See [SOLUTION_REPORT.md](SOLUTION_REPORT.md).
+> **combination**: a binder *plus* an enzyme. §12.1 turns that into a concrete
+> design specification (≥4 mmol pockets/meal, τ ≤ 0.5 h, ≥10× selectivity,
+> ≤3% fouling per compartment, enzyme engineered for intestinal pH).
+> See [SOLUTION_REPORT.md](SOLUTION_REPORT.md).
 
 ---
 
@@ -202,7 +205,7 @@ kidney-stone-oxalate-nephropathy-therapeutics/
 ├── build_packages.py                      # Rebuild the research *_package.zip bundles
 ├── requirements.txt / environment.yml     # Pinned Python / conda environments
 ├── .github/workflows/ci.yml               # CI: pytest + full deterministic reproduction
-├── tests/                                 # 22 pytest tests (model, chemistry, screening, cycle7 claims)
+├── tests/                                 # 25 pytest tests (model, chemistry, screening, cycle7 claims)
 ├── .gitignore                             # Excludes regenerable CSV dumps and rebuilt zips
 │
 ├── molecule_design/                       # Concrete small-molecule receptor design (BGOX-1)
@@ -296,7 +299,7 @@ Explicitly out of scope, and not fixable by more simulation:
 
 ### 3. Reproduce Everything
 ```bash
-./run_all.sh          # all 10 simulations + package rebuild + 22 tests
+./run_all.sh          # all 10 simulations + package rebuild + 25 tests
 ./run_all.sh --fast   # skips the slow cycle6 inverse-design sweep
 ```
 
@@ -312,12 +315,12 @@ The suite is not just smoke tests: it re-runs `simulate.py` and requires **exact
 
 Cycles 3–6 only ever model one mechanism — stoichiometric anion binding — and they keep failing the same way. `cycle7/alternative_mechanisms.py` puts three mechanisms on the *same* 10,000 simulated patients in a 3-compartment gut lumen model (stomach → small intestine → colon) with pH-gated enzyme activity, finite binding-access kinetics and explicit, asserted mass balance.
 
-| Mechanism | Nominal median urinary oxalate reduction | Stress-case median | Stress-case patients reaching ≥70% |
-|---|---:|---:|---:|
-| Stoichiometric binder (best-in-repo parameters) | 91.7% | **68.5%** | 47.1% |
-| Catalytic oxalate decarboxylase (calibrated to URIROX-1) | 22.6% | **11.9%** | 0% |
-| **Dual (binder + enzyme)** | **93.1%** | **72.3%** | **54.8%** |
-| Binder with the cycle-6 $10^8$ selectivity (bound) | 100.0% | 100.0% | 100% |
+| Mechanism | Nominal p50 | Stress p50 | Stress, patients ≥70% | Stress, patients ≥50% |
+|---|---:|---:|---:|---:|
+| Stoichiometric binder (best-in-repo parameters) | 91.7% | **68.5%** | 47.1% | 78.0% |
+| Catalytic oxalate decarboxylase (calibrated to URIROX-1) | 22.6% | **11.9%** | 0% | 0.2% |
+| **Dual (binder + enzyme)** | **93.1%** | **72.3%** | **54.8%** | 84.8% |
+| Binder with the cycle-6 $10^8$ selectivity (bound case) | 100.0% | 100.0% | 100% | 100% |
 
 Stress case = competitor $K_d$ divided by 10, site fouling ×2, access time ×2, enzyme activity ×0.5.
 
@@ -325,7 +328,61 @@ Three results matter:
 
 1. **The enzyme is competitor-proof.** Dividing every competitor $K_d$ by 100 changes the catalytic result by **0.00** percentage points, while the binder collapses from 91.7% to 30.5%. Catalysis does not care how tightly chloride, phosphate or citrate bind.
 2. **The enzyme is ceiling-limited.** Even with unlimited catalytic capacity it cannot outrun gut transit; calibrated to the URIROX-1 median it predicts exactly 22.6% and 56% of patients above the 20%-reduction threshold (trial: 48.3%) — a fair out-of-sample check, over-predicting responders by ~8 points.
-3. **Combination is the only robust design.** Under stress the dual mechanism keeps 72.3% median reduction versus 68.5% for the binder and 11.9% for the enzyme alone, and 54.8% of patients still reach ≥70%.
+3. **Combination is the only robust design.** Under stress the dual mechanism keeps 72.3% median reduction versus 68.5% for the binder and 11.9% for the enzyme alone; 84.8% of patients still clear 50% and 54.8% clear 70%. Engineering both arms (fouling-resistant binder + pH-stable enzyme) pushes that to 75.9% median and 90.4% of patients ≥50%.
+
+### 12.1 The design specification this implies
+
+A robustness target was fixed **before** looking at the numbers: under the stress
+case, the median patient must reach ≥50% urinary oxalate reduction **and** at
+least half of all patients must reach ≥50%.
+
+| Design | Nominal p50 | Stress p50 | Stress, patients ≥50% | Meets target |
+|---|---:|---:|---:|:--:|
+| Binder (best-in-repo) | 91.7% | 68.5% | 78.0% | ✅ |
+| Wild-type enzyme | 22.6% | 11.9% | 0.2% | ❌ |
+| Dual | 93.1% | 72.3% | 84.8% | ✅ |
+| **Fouling-resistant binder** (site loss cut to 30%) | 92.1% | 70.9% | 81.4% | ✅ |
+| **pH-engineered enzyme** (activity retained at intestinal pH) | **35.5%** | 19.6% | 5.7% | ❌ alone |
+| **Dual, both engineered** | 93.9% | **75.9%** | **90.4%** | ✅ best |
+
+Two levers are worth naming on their own:
+
+* **pH engineering is the enzyme's biggest win.** Keeping activity at intestinal
+  pH instead of the stomach lifts the median from 22.6% to 35.5% (+12.9 points,
+  +57% relative) — the largest single improvement in the model. It is still not
+  enough alone, because transit exposure caps it.
+* **Fouling resistance is the binder's cheapest win.** Cutting per-compartment
+  site loss to 30% adds 2.4 points under stress at no capacity cost.
+
+**Resulting design specification** (the concrete answer this repository can
+defend): ≥4 mmol accessible pockets per meal (beyond that capacity is wasted),
+access time τ ≤ 0.5 h, ≥10× oxalate-over-competitor selectivity (~100× saturates),
+≤3% site loss per compartment, plus an oxalate decarboxylase engineered to stay
+active at pH 6.5–7 and dosed at ≥0.7 mmol/h catalytic capacity per meal.
+
+### 12.2 How much selectivity is actually required?
+
+Stress-case binder performance versus oxalate-over-competitor selectivity
+(4 mmol pockets/meal, τ = 0.5 h):
+
+| Competitor K_d multiplier | 1× | 3× | 10× | 30× | 100× | 10³× | 10⁶× | 10⁸× |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Stress median reduction | 28.3% | 49.2% | 68.5% | 78.9% | 84.8% | 88.4% | 89.1% | 89.1% |
+| Patients ≥50% | 21.6% | 48.8% | 78.0% | 93.4% | 98.8% | 99.8% | 99.8% | 99.8% |
+
+Two things follow, and they reconcile this section with cycles 5–6:
+
+1. For the **median patient**, about **10×** selectivity clears the 50% bar and
+   gains are essentially exhausted by ~100×. That is the number an experimental
+   programme should chase — not 10⁸.
+2. Cycle 6's 10⁸ figure was a *worst-case-in-every-corner* requirement (≥85% in
+   all 6,144 parameter combinations simultaneously). It answers "can this be
+   guaranteed for every patient and every parameter combination?" — no. It does
+   not contradict the median-based statement; the two answer different questions
+   and both are reported.
+3. A guanidinium binder will not deliver even 10× on its own (it prefers sulfate
+   and phosphate), so the binder arm stays the weakest link — which is exactly
+   why the selectivity-free enzyme arm is what makes the combination robust.
 
 ---
 
@@ -333,7 +390,7 @@ Three results matter:
 
 | Check | Result |
 |---|---|
-| `pytest tests/` | 22 passed |
+| `pytest tests/` | 25 passed |
 | `simulate.py` vs committed `results.json` | byte-identical values |
 | Mass balance, all engines (`simulate.py`, `simulate_v2.py`, `cycle7/`) | ≤ 1e-9 mmol, typically ~1e-15 |
 | `cycle3`–`cycle6` re-runs | reproduce committed JSON summaries |

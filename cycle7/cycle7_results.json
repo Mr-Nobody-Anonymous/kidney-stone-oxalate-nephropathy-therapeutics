@@ -132,6 +132,102 @@
         "fraction_patients_ge_70pct": 1.0,
         "mass_error_mmol": 6.217248937900877e-15
       }
+    },
+    "binder_optimized": {
+      "intercepted_percent_p10_p50_p90": [
+        73.6,
+        91.65,
+        97.4
+      ],
+      "urinary_reduction_percent_p10_p50_p90": [
+        77.4,
+        92.14,
+        97.45
+      ],
+      "fraction_patients_ge_20pct": 1.0,
+      "fraction_patients_ge_50pct": 0.9973,
+      "fraction_patients_ge_70pct": 0.9538,
+      "mass_error_mmol": 6.217248937900877e-15,
+      "stress": {
+        "intercepted_percent_p10_p50_p90": [
+          33.08,
+          69.54,
+          89.82
+        ],
+        "urinary_reduction_percent_p10_p50_p90": [
+          39.72,
+          70.86,
+          88.78
+        ],
+        "fraction_patients_ge_20pct": 0.9859,
+        "fraction_patients_ge_50pct": 0.8138,
+        "fraction_patients_ge_70pct": 0.5149,
+        "mass_error_mmol": 5.773159728050814e-15
+      }
+    },
+    "enzyme_engineered": {
+      "intercepted_percent_p10_p50_p90": [
+        22.19,
+        48.35,
+        81.21
+      ],
+      "urinary_reduction_percent_p10_p50_p90": [
+        14.98,
+        35.52,
+        68.63
+      ],
+      "fraction_patients_ge_20pct": 0.7862,
+      "fraction_patients_ge_50pct": 0.2993,
+      "fraction_patients_ge_70pct": 0.0895,
+      "mass_error_mmol": 4.440892098500626e-15,
+      "stress": {
+        "intercepted_percent_p10_p50_p90": [
+          11.73,
+          28.1,
+          57.89
+        ],
+        "urinary_reduction_percent_p10_p50_p90": [
+          7.77,
+          19.64,
+          44.17
+        ],
+        "fraction_patients_ge_20pct": 0.4913,
+        "fraction_patients_ge_50pct": 0.0567,
+        "fraction_patients_ge_70pct": 0.0007,
+        "mass_error_mmol": 5.329070518200751e-15
+      }
+    },
+    "dual_optimized": {
+      "intercepted_percent_p10_p50_p90": [
+        81.16,
+        93.52,
+        97.94
+      ],
+      "urinary_reduction_percent_p10_p50_p90": [
+        82.99,
+        93.92,
+        98.03
+      ],
+      "fraction_patients_ge_20pct": 1.0,
+      "fraction_patients_ge_50pct": 0.9995,
+      "fraction_patients_ge_70pct": 0.985,
+      "mass_error_mmol": 5.773159728050814e-15,
+      "stress": {
+        "intercepted_percent_p10_p50_p90": [
+          48.41,
+          75.77,
+          91.57
+        ],
+        "urinary_reduction_percent_p10_p50_p90": [
+          50.64,
+          75.94,
+          90.75
+        ],
+        "fraction_patients_ge_20pct": 0.9992,
+        "fraction_patients_ge_50pct": 0.9045,
+        "fraction_patients_ge_70pct": 0.6318,
+        "mass_error_mmol": 7.105427357601002e-15
+      }
     }
   },
   "stress_definition": "competitor Kds /10, site fouling x2, access tau x2, enzyme activity x0.5",
@@ -140,6 +236,53 @@
     "calibration_target": "URIROX-1 median 24h urinary oxalate reduction of 22.6%",
     "out_of_sample_check": "fraction of patients reaching >=20% reduction"
   },
+  "selectivity_requirement": [
+    {
+      "competitor_Kd_multiplier": 1,
+      "stress_median_reduction_percent": 28.29,
+      "stress_fraction_patients_ge_50pct": 0.2157
+    },
+    {
+      "competitor_Kd_multiplier": 3,
+      "stress_median_reduction_percent": 49.21,
+      "stress_fraction_patients_ge_50pct": 0.4884
+    },
+    {
+      "competitor_Kd_multiplier": 10,
+      "stress_median_reduction_percent": 68.49,
+      "stress_fraction_patients_ge_50pct": 0.7798
+    },
+    {
+      "competitor_Kd_multiplier": 30,
+      "stress_median_reduction_percent": 78.91,
+      "stress_fraction_patients_ge_50pct": 0.9339
+    },
+    {
+      "competitor_Kd_multiplier": 100,
+      "stress_median_reduction_percent": 84.78,
+      "stress_fraction_patients_ge_50pct": 0.9878
+    },
+    {
+      "competitor_Kd_multiplier": 1000.0,
+      "stress_median_reduction_percent": 88.41,
+      "stress_fraction_patients_ge_50pct": 0.9977
+    },
+    {
+      "competitor_Kd_multiplier": 10000.0,
+      "stress_median_reduction_percent": 88.98,
+      "stress_fraction_patients_ge_50pct": 0.9979
+    },
+    {
+      "competitor_Kd_multiplier": 1000000.0,
+      "stress_median_reduction_percent": 89.05,
+      "stress_fraction_patients_ge_50pct": 0.9979
+    },
+    {
+      "competitor_Kd_multiplier": 100000000.0,
+      "stress_median_reduction_percent": 89.05,
+      "stress_fraction_patients_ge_50pct": 0.9979
+    }
+  ],
   "polymer_access_frontier": {
     "tau_h": [
       0.1,
@@ -200,6 +343,47 @@
     },
     "URIROX-2 phase 3 (NCT03847090)": "terminated March 2022 for futility at interim analysis",
     "sevelamer 3.2 g/day, enteric hyperoxaluria": "0.84 -> 0.70 mmol/day, not significant"
+  },
+  "robustness_target": {
+    "median_reduction_percent_ge": 50.0,
+    "fraction_patients_ge_50pct_min": 0.5
+  },
+  "target_clearance": {
+    "polymer_best": {
+      "stress_median_reduction_percent": 68.49,
+      "stress_fraction_patients_ge_50pct": 0.7798,
+      "passes": true
+    },
+    "enzyme": {
+      "stress_median_reduction_percent": 11.87,
+      "stress_fraction_patients_ge_50pct": 0.0016,
+      "passes": false
+    },
+    "dual": {
+      "stress_median_reduction_percent": 72.27,
+      "stress_fraction_patients_ge_50pct": 0.8481,
+      "passes": true
+    },
+    "polymer_ideal": {
+      "stress_median_reduction_percent": 99.97,
+      "stress_fraction_patients_ge_50pct": 1.0,
+      "passes": true
+    },
+    "binder_optimized": {
+      "stress_median_reduction_percent": 70.86,
+      "stress_fraction_patients_ge_50pct": 0.8138,
+      "passes": true
+    },
+    "enzyme_engineered": {
+      "stress_median_reduction_percent": 19.64,
+      "stress_fraction_patients_ge_50pct": 0.0567,
+      "passes": false
+    },
+    "dual_optimized": {
+      "stress_median_reduction_percent": 75.94,
+      "stress_fraction_patients_ge_50pct": 0.9045,
+      "passes": true
+    }
   },
   "competitor_sensitivity": {
     "competitor_Kd_divided_by_100": true,

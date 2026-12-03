@@ -96,3 +96,45 @@ def test_committed_results_reproduce():
         c7.main()
     fresh = json.loads((REPO_ROOT / "cycle7" / "cycle7_results.json").read_text())
     assert fresh == committed
+
+
+def test_engineered_designs_improve_on_wild_type(small):
+    """pH engineering must help the enzyme; fouling resistance must help the binder."""
+    d, A0 = small
+    ds = c7.stressed(d)
+    A0s = c7.baseline_absorption(ds)
+
+    def med(design, scen, ref):
+        return float(np.median(np.clip(1 - c7.run(scen, design)["absorbed"] / ref, 0, 1)))
+
+    assert med(c7.DESIGNS["enzyme_engineered"], d, A0) > med(c7.DESIGNS["enzyme"], d, A0) + 0.05
+    assert med(c7.DESIGNS["binder_optimized"], ds, A0s) >= med(c7.DESIGNS["polymer_best"], ds, A0s) - 1e-9
+    assert med(c7.DESIGNS["dual_optimized"], ds, A0s) >= med(c7.DESIGNS["dual"], ds, A0s) - 1e-9
+
+
+def test_selectivity_requirement_is_monotonic_and_saturating(small):
+    d, A0 = small
+    rows = c7.selectivity_requirement(d, A0, comp_mults=[1, 10, 1e3, 1e8])
+    meds = [r["stress_median_reduction_percent"] for r in rows]
+    assert meds == sorted(meds), meds
+    assert meds[0] < 40.0, "no selectivity must not already solve the problem"
+    assert meds[-1] - meds[-2] < 5.0, "gains must saturate at extreme selectivity"
+    assert meds[1] >= 60.0, "10x selectivity should clear the 60% stress median"
+
+
+def test_target_clearance_matches_committed_results():
+    committed = json.loads((REPO_ROOT / "cycle7" / "cycle7_results.json").read_text())
+    target = committed["robustness_target"]
+    for name, entry in committed["mechanisms"].items():
+        clearance = committed["target_clearance"][name]
+        expected = (
+            entry["stress"]["urinary_reduction_percent_p10_p50_p90"][1]
+            >= target["median_reduction_percent_ge"]
+            and entry["stress"]["fraction_patients_ge_50pct"]
+            >= target["fraction_patients_ge_50pct_min"]
+        )
+        assert clearance["passes"] is expected, name
+    # The enzyme alone must never pass, and the engineered dual must pass best.
+    assert committed["target_clearance"]["enzyme"]["passes"] is False
+    assert committed["target_clearance"]["enzyme_engineered"]["passes"] is False
+    assert committed["target_clearance"]["dual_optimized"]["passes"] is True

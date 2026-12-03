@@ -55,7 +55,7 @@ its ceiling?**
 
 | Command | Result |
 |---|---|
-| `python3 -m pytest tests/ -v` | **22 passed** (was 11, of which 2 were tautologies) |
+| `python3 -m pytest tests/ -v` | **25 passed** (was 11, of which 2 were tautologies) |
 | `python3 simulate.py` | `results.json` reproduced **exactly** (diff = trailing-newline only) |
 | `python3 molecule_design/build_candidate.py` | 30 MMFF conformers; C16H30N6O4+2; mass 370.454 g/mol |
 | `python3 BGOX1_screen/screen.py` | structural checks pass at ε=1.0 and 78.4 |
@@ -66,7 +66,7 @@ its ceiling?**
 | `python3 cycle6/optimize.py` | ≥85% only with competitor Kd ×1e8 and oxalate Kd ÷100 |
 | `python3 next_steps/simulate_v2.py` | aspirational capture p50 96.1%; stress p50 69.3% |
 | `python3 cycle7/alternative_mechanisms.py` | new — see §5 |
-| `./run_all.sh` | all 10 steps + package rebuild + 22 tests, exit 0 |
+| `./run_all.sh` | all 10 steps + package rebuild + 25 tests, exit 0 |
 
 Numerical hygiene: mass-balance residual ≤ 1e-9 mmol everywhere (typically
 1e-15), asserted inside the scripts *and* in tests. `simulate.py` reports
@@ -155,13 +155,47 @@ cycle-6 inverse design had to resort to a 10⁸ selectivity multiplier, and it s
 where engineering effort should go: **access kinetics and fouling resistance,
 not more binding sites.**
 
+### 5.1 Engineered variants and the resulting specification
+
+Seven designs were run through the identical engine, with a robustness target
+declared before the results were inspected (stress-case median ≥50% **and**
+≥50% of patients ≥50%):
+
+| Design | Nominal p50 | Stress p50 | Stress, patients ≥50% | Passes |
+|---|---:|---:|---:|:--:|
+| Binder, best-in-repo | 91.7% | 68.5% | 78.0% | ✅ |
+| Enzyme, wild type (calibrated) | 22.6% | 11.9% | 0.2% | ❌ |
+| Dual | 93.1% | 72.3% | 84.8% | ✅ |
+| Binder + 10⁸ selectivity (bound case) | 100.0% | 100.0% | 100% | ✅ |
+| Fouling-resistant binder (site loss ×0.3) | 92.1% | 70.9% | 81.4% | ✅ |
+| pH-engineered enzyme (activity at intestinal pH) | **35.5%** | 19.6% | 5.7% | ❌ alone |
+| Dual, both engineered | 93.9% | **75.9%** | **90.4%** | ✅ best |
+
+**The solution the models support** is not a molecule, it is a specification:
+
+| Requirement | Value | Why |
+|---|---|---|
+| Accessible pockets | ≥4 mmol per meal | Beyond 4 mmol the access-time frontier is flat (93.7% → 99.3% at τ=0.1 h for 4→25 mmol) |
+| Access time τ | ≤0.5 h | τ=4 h costs ~37 points at 4 mmol (91.7% → 54.8%) |
+| Oxalate selectivity | ≥10× (saturates ~100×) | Median-patient target clears at 10×; 1× gives only 28.3% |
+| Site fouling | ≤3% per compartment | Fouling ×2 costs ~2.4 points under stress |
+| Enzyme pH activity | retained at pH 6.5–7 | Largest single lever: 22.6% → 35.5% (+57% relative) |
+| Enzyme capacity | ≥0.68 mmol/h per meal | Value calibrated to the URIROX-1 median |
+
+Reconciliation with Cycle 6: Cycle 6 reported that ≥85% capture in **all 6,144
+parameter corners** requires a 10⁸ competitor $K_d$ multiplier. That remains true
+and is the correct answer to "can this be guaranteed for every patient and every
+parameter combination?". The median-based requirement is ~10× and saturates at
+~100×. Both numbers are now stated side by side (README §12.2) so neither can be
+quoted out of context.
+
 ---
 
 ## 6. Reproducing all of this
 
 ```bash
 pip install -r requirements.txt
-./run_all.sh          # 10 simulations + package rebuild + 22 tests
+./run_all.sh          # 10 simulations + package rebuild + 25 tests
 python -m pytest tests/ -v
 python cycle7/alternative_mechanisms.py   # the new mechanism study
 ```
@@ -178,6 +212,9 @@ python cycle7/alternative_mechanisms.py   # the new mechanism study
 - **Calcium and oxalate speciation are absent** from every engine. Intestinal
   Ca²⁺ is the largest real competitor for oxalate and would change all absolute
   numbers.
+- Even the best engineered design (75.9% stress median) assumes the binder works
+  without intestinal calcium competition; adding Ca²⁺ would lower every binder
+  number here.
 - The dual-mechanism result is a **hypothesis with a plausible failure mode**:
   proteolytic degradation of an orally dosed enzyme in the same lumen where the
   polymer must stay un-fouled.

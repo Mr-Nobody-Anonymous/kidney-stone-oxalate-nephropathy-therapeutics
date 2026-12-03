@@ -53,6 +53,19 @@ DESIGNS = {
     "enzyme": dict(sites_mmol=0.0, kd_mM=0.05, comp_mult=1.0, tau_h=0.5, cap_mmol_per_h=1.0),
     "dual": dict(sites_mmol=4.0, kd_mM=0.05, comp_mult=10.0, tau_h=0.5, cap_mmol_per_h=1.0),
     "polymer_ideal": dict(sites_mmol=10.404, kd_mM=0.0005, comp_mult=1e8, tau_h=0.1, cap_mmol_per_h=None),
+    # --- engineered variants: what would a design have to look like? ---
+    # Fouling-resistant binder: same capacity/selectivity, but site loss per
+    # compartment cut to 30% (PEG brush / crosslink-density engineering).
+    "binder_optimized": dict(sites_mmol=4.0, kd_mM=0.05, comp_mult=10.0, tau_h=0.5,
+                             cap_mmol_per_h=None, release_scale=0.3),
+    # pH-engineered enzyme: activity retained at intestinal pH instead of only
+    # in the stomach (protein engineering or enteric delivery to the ileum).
+    "enzyme_engineered": dict(sites_mmol=0.0, kd_mM=0.05, comp_mult=1.0, tau_h=0.5,
+                              cap_mmol_per_h=1.0, ph_profile=(0.55, 0.55, 0.40)),
+    # Both engineered mechanisms together.
+    "dual_optimized": dict(sites_mmol=4.0, kd_mM=0.05, comp_mult=10.0, tau_h=0.5,
+                           cap_mmol_per_h=1.0, release_scale=0.3,
+                           ph_profile=(0.55, 0.55, 0.40)),
 }
 
 
@@ -115,6 +128,8 @@ def run(d, design, cap_scale=None):
     S0 = design["sites_mmol"] * d["sites_scale"]
     kd0 = design["kd_mM"] * d["kd_scale"]
     tau = design["tau_h"] * d["tau_scale"]
+    release = d["release"] * design.get("release_scale", 1.0)
+    ph = np.asarray(design.get("ph_profile", PH_ACTIVITY), dtype=float)
     kap = None
     if design["cap_mmol_per_h"] is not None:
         kap = design["cap_mmol_per_h"] * d["enzyme_scale"] * (1.0 if cap_scale is None else cap_scale)
@@ -122,7 +137,7 @@ def run(d, design, cap_scale=None):
     for j in range(3):
         dt = d["t"][j] / STEPS
         Vj = V * (1.0 + 0.5 * j)                       # dilution along the tract
-        Sj = S0 * (1.0 - j * d["release"])
+        Sj = S0 * (1.0 - j * release)
         k_eff = kd0 * (1.0 + comp / design["comp_mult"]) * Vj
         relax = -np.expm1(-dt / tau)
         for _ in range(STEPS):
@@ -136,7 +151,7 @@ def run(d, design, cap_scale=None):
             # 2. Catalysis: Michaelis-Menten in amount form, pH-gated.
             if kap is not None:
                 C = F / Vj
-                v = kap * PH_ACTIVITY[j] * C / (KM_OXALATE_mM + C)   # mmol/h
+                v = kap * ph[j] * C / (KM_OXALATE_mM + C)   # mmol/h
                 deg = np.minimum(F, v * dt)
                 F -= deg
                 D += deg
@@ -193,6 +208,23 @@ def polymer_frontier(d, A0, sites_grid, tau_grid):
     return {"tau_h": tau_grid, "rows": rows}
 
 
+def selectivity_requirement(d, A0, comp_mults, sites_mmol=4.0, tau_h=0.5):
+    """Stress-case performance of a binder as a function of oxalate selectivity."""
+    ds = stressed(d)
+    A0s = baseline_absorption(ds)
+    rows = []
+    for cm in comp_mults:
+        design = dict(sites_mmol=sites_mmol, kd_mM=0.05, comp_mult=cm, tau_h=tau_h,
+                      cap_mmol_per_h=None)
+        red = np.clip(1 - run(ds, design)["absorbed"] / A0s, 0, 1)
+        rows.append({
+            "competitor_Kd_multiplier": cm,
+            "stress_median_reduction_percent": round(float(np.median(red)) * 100, 2),
+            "stress_fraction_patients_ge_50pct": round(float(np.mean(red >= 0.5)), 4),
+        })
+    return rows
+
+
 def main():
     d = scenarios()
     A0 = baseline_absorption(d)
@@ -221,6 +253,9 @@ def main():
         "calibration_target": "URIROX-1 median 24h urinary oxalate reduction of 22.6%",
         "out_of_sample_check": "fraction of patients reaching >=20% reduction",
     }
+    out["selectivity_requirement"] = selectivity_requirement(
+        d, A0, comp_mults=[1, 3, 10, 30, 100, 1e3, 1e4, 1e6, 1e8]
+    )
     out["polymer_access_frontier"] = polymer_frontier(
         d, A0, sites_grid=[1, 4, 10, 25], tau_grid=[0.1, 0.5, 1.0, 2.0, 4.0]
     )
@@ -235,6 +270,23 @@ def main():
         "URIROX-2 phase 3 (NCT03847090)": "terminated March 2022 for futility at interim analysis",
         "sevelamer 3.2 g/day, enteric hyperoxaluria": "0.84 -> 0.70 mmol/day, not significant",
     }
+    # Which design actually clears a pre-declared robustness target?
+    # Target fixed BEFORE looking at results: under the stress case, median
+    # urinary oxalate reduction >= 50% AND >= 50% of patients >= 50%.
+    target = {"median_reduction_percent_ge": 50.0, "fraction_patients_ge_50pct_min": 0.50}
+    out["robustness_target"] = target
+    out["target_clearance"] = {
+        name: {
+            "stress_median_reduction_percent": v["stress"]["urinary_reduction_percent_p10_p50_p90"][1],
+            "stress_fraction_patients_ge_50pct": v["stress"]["fraction_patients_ge_50pct"],
+            "passes": bool(
+                v["stress"]["urinary_reduction_percent_p10_p50_p90"][1] >= target["median_reduction_percent_ge"]
+                and v["stress"]["fraction_patients_ge_50pct"] >= target["fraction_patients_ge_50pct_min"]
+            ),
+        }
+        for name, v in out["mechanisms"].items()
+    }
+
     # Competitor invariance: catalytic interception should be blind to how
     # tightly the polymer-competitor anions bind, because enzymes act on the
     # substrate's own chemistry. Verified numerically, not assumed.
