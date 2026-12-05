@@ -74,3 +74,22 @@ def test_no_lfs_pointer_files_among_tracked_csvs():
             continue  # generated on demand; absence is acceptable pre-run
         head = p.read_text(errors="ignore")[:200]
         assert "git-lfs" not in head, f"{rel} is an LFS pointer — regenerate it (see README)"
+
+
+def test_simulation_figures_exist_and_regenerate(tmp_path):
+    """Overview and Cycle 4 decision map PNGs exist and plot cleanly from JSON outputs."""
+    import sys
+
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    import plot_simulations
+
+    overview = REPO_ROOT / "simulation_overview.png"
+    cycle4_map = REPO_ROOT / "cycle4" / "competition_decision_map.png"
+    for p in (overview, cycle4_map):
+        assert p.exists(), f"Missing generated figure: {p}"
+        data = p.read_bytes()
+        assert data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) > 10_000
+
+    rendered = plot_simulations.generate_overview(tmp_path / "overview.png")
+    assert rendered.exists() and rendered.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"

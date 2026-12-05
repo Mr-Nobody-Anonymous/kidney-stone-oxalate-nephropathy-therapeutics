@@ -75,18 +75,28 @@ fixedT=np.tile([1,100,1,10,1],(N,1)) # .5 mmol oxalate / .5 L
 fixedK=np.column_stack([np.full(N,.005),np.full(N,1000/589),np.full(N,.05),a.ravel(),b.ravel()])
 B,_=equilibrium(fixedT,fixedK,np.full(N,4)) #2 mmol accessible sites/.5 L
 cap=(B[:,0]/fixedT[:,0]).reshape(a.shape)*100
+phos_dep=(B[:,3]/fixedT[:,3]).reshape(a.shape)*100
+cit_dep=(B[:,4]/fixedT[:,4]).reshape(a.shape)*100
 np.savetxt(P/'decision_map_capture_percent.csv',cap,delimiter=',')
 (P/'decision_map_axes.json').write_text(json.dumps(dict(phosphate_kd_mM_rows=grid.tolist(),citrate_kd_mM_columns=grid.tolist(),scope='Fixed-condition equilibrium, not digestion or molecular prediction'),indent=2))
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-fig,ax=plt.subplots(figsize=(8,6))
+fig,ax=plt.subplots(figsize=(8,6),facecolor='white')
 im=ax.pcolormesh(grid,grid,cap,shading='auto',vmin=0,vmax=100,cmap='viridis')
+cs=ax.contour(grid,grid,cap,levels=[50,70,85],colors=['white','white','#fef08a'],linewidths=[1.2,2.0,1.4],linestyles=['--','-','-.'])
+ax.clabel(cs,fmt=lambda v:f'{v:.0f}%',inline=True,fontsize=9)
+joint_ok=((cap>=70.0)&(phos_dep<=10.0)&(cit_dep<=10.0)).astype(float)
+if np.any(joint_ok>0):
+ ax.contour(grid,grid,joint_ok,levels=[0.5],colors=['#ff5a5f'],linewidths=2.0)
+ ax.contourf(grid,grid,joint_ok,levels=[0.5,1.5],colors=['none'],hatches=['///'])
+ from matplotlib.patches import Patch
+ ax.legend(handles=[Patch(facecolor='none',edgecolor='#ff5a5f',hatch='///',linewidth=1.5,label='Capture >=70% & PO4/Cit depletion <=10%')],loc='lower right',fontsize=8.5,framealpha=0.92)
 ax.set_xscale('log');ax.set_yscale('log')
 ax.set_xlabel('Assumed citrate Kd (mM): higher = weaker competing binding')
-ax.set_ylabel('Assumed phosphate Kd (mM)')
-ax.set_title('Hypothetical equilibrium oxalate capture (%)\nFinite pools; not measured or clinical performance')
-fig.colorbar(im,ax=ax,label='Equilibrium capture (%)')
+ax.set_ylabel('Assumed phosphate Kd (mM): 10 mM PO4 vs 1 mM Cit')
+ax.set_title('Cycle 4 Finite-Pool Equilibrium Capture (%)\nFixed pool: 1 mM Ox, 10 mM PO4, 1 mM Cit, 100 mM Cl-, 4 mM sites')
+fig.colorbar(im,ax=ax,label='Equilibrium oxalate capture (%)')
 fig.tight_layout();fig.savefig(P/'competition_decision_map.png',dpi=160);plt.close(fig)
 # Limits: no sites, no ligand, isolated oxalate expected ~capacity bound if strong.
 zero,_=equilibrium(T[:100],K[:100],np.zeros(100));assert np.max(zero)==0

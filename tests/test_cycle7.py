@@ -84,18 +84,39 @@ def test_dual_beats_both_single_mechanisms_under_stress(small):
     assert enzyme < polymer, "catalysis alone should not out-perform ideal binding nominally"
 
 
+def _assert_matches_ignoring_ulp_mass_error(actual, expected, path=""):
+    if isinstance(expected, dict):
+        assert set(actual.keys()) == set(expected.keys()), path
+        for k in expected:
+            if k == "mass_error_mmol":
+                assert actual[k] < 1e-12, f"{path}.{k}={actual[k]}"
+            else:
+                _assert_matches_ignoring_ulp_mass_error(actual[k], expected[k], f"{path}.{k}")
+    elif isinstance(expected, list):
+        assert len(actual) == len(expected), path
+        for i, (a, e) in enumerate(zip(actual, expected)):
+            _assert_matches_ignoring_ulp_mass_error(a, e, f"{path}[{i}]")
+    else:
+        assert actual == expected, f"{path}: {actual!r} != {expected!r}"
+
+
 def test_committed_results_reproduce():
     """cycle7_results.json must match a fresh run (deterministic seeds)."""
-    committed = json.loads((REPO_ROOT / "cycle7" / "cycle7_results.json").read_text())
+    results_path = REPO_ROOT / "cycle7" / "cycle7_results.json"
+    original_text = results_path.read_text()
+    committed = json.loads(original_text)
     import io
     from contextlib import redirect_stdout
 
     c7.N = 10000  # frozen in the script; keep the module consistent
     buf = io.StringIO()
-    with redirect_stdout(buf):
-        c7.main()
-    fresh = json.loads((REPO_ROOT / "cycle7" / "cycle7_results.json").read_text())
-    assert fresh == committed
+    try:
+        with redirect_stdout(buf):
+            c7.main()
+        fresh = json.loads(results_path.read_text())
+        _assert_matches_ignoring_ulp_mass_error(fresh, committed)
+    finally:
+        results_path.write_text(original_text)
 
 
 def test_engineered_designs_improve_on_wild_type(small):

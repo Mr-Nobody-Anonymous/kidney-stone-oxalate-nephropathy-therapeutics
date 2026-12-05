@@ -6,7 +6,7 @@
 [![Mechanism: Gut-Restricted Oxalate Sequestration](https://img.shields.io/badge/Mechanism-Intestinal%20Oxalate%20Sequestering%20Polymer-green.svg)](#)
 [![Methodology: Molecular Modeling & Monte Carlo Sweep](https://img.shields.io/badge/Methods-RDKit%20%7C%20MMFF%20%7C%20Monte%20Carlo%20Kinetics-darkviolet.svg)](#)
 [![Status: In Silico Only](https://img.shields.io/badge/Status-In%20Silico%20Only%20%E2%80%94%20Not%20a%20Therapeutic-orange.svg)](#15-scientific--medical-disclaimer)
-[![Tests: 25](https://img.shields.io/badge/Tests-25%20passing-brightgreen.svg)](#13-reproducibility--verification)
+[![Tests: 26](https://img.shields.io/badge/Tests-26%20passing-brightgreen.svg)](#13-reproducibility--verification)
 
 > **What this repository actually shows (read this first).**
 > A stoichiometric gut-restricted oxalate **binder** is not a viable route to a
@@ -150,8 +150,10 @@ Translating molecular recognition into an effective orally administered medicine
 ## 6. Simulation & Competitive Mathematical Framework
 
 <p align="center">
-  <img src="cycle4/competition_decision_map.png" alt="Competition Decision Map" width="550">
+  <img src="simulation_overview.png" alt="Simulation and Clinical Benchmark Overview" width="760">
 </p>
+
+*Figure 6.1: Quantitative outputs generated directly from `results.json` (`simulate.py`, N=20,000), `cycle7/cycle7_results.json` (N=10,000 patients calibrated to URIROX-1), `BGOX1_guest_screen/pose_results.json` (96,000 poses/guest), and `reference_data/reference_ions_metadata.json`.*
 
 ### 6.1 Competitive Anion Mass-Balance Model
 In the intestinal lumen, oxalate is vastly outnumbered by physiological competing anions ($\text{Cl}^-$, $\text{HPO}_4^{2-}$, $\text{SO}_4^{2-}$, and $\text{Citrate}^{3-}$). The steady-state equilibrium fraction of free oxalate ($x$) is solved from the mass-balance equation:
@@ -190,6 +192,12 @@ Paired comparison against the baseline design (same scenarios): double capacity 
 
 **Ceiling warning.** `cycle5/check_80_percent.py` re-tests the same chemistry in three model forms and finds **no robust 80% capture-plus-selectivity result anywhere in the stated envelope**; `cycle6/optimize.py` reaches ≥85% in all 6,144 grid corners only when competitor $K_d$ is multiplied by $10^8$ and oxalate $K_d$ is divided by 100 — a mathematical solution, not a chemical one.
 
+<p align="center">
+  <img src="cycle4/competition_decision_map.png" alt="Cycle 4 Finite-Pool Competition Decision Map" width="540">
+</p>
+
+*Figure 7.1 (`cycle4/competition_decision_map.png`): Fixed-condition Cycle 4 finite-pool equilibrium surface (1 mM oxalate, 10 mM phosphate, 1 mM citrate, 100 mM Cl-, 4 mM sites). White/yellow contours mark 50%, 70%, and 85% capture; the hatched region marks where oxalate capture reaches >=70% while both phosphate and citrate depletion stay <=10%.*
+
 ---
 
 ## 8. Repository Structure & Directory Map
@@ -200,12 +208,14 @@ kidney-stone-oxalate-nephropathy-therapeutics/
 ├── SOLUTION_REPORT.md                     # What was broken, what was fixed, and what the models now show
 ├── research_report.md                     # Comprehensive preliminary research report & literature audit
 ├── simulate.py                            # 20,000-scenario Monte Carlo engine (importable + CLI)
+├── plot_simulations.py                    # Reproducible 4-panel simulation & clinical benchmark figure
+├── simulation_overview.png                # Overview plot rendered from JSON outputs & clinical anchors
 ├── results.json                           # Quantitative simulation endpoints & percentile stats
 ├── run_all.sh                             # Reproduce every simulation, screen, figure and test
 ├── build_packages.py                      # Rebuild the research *_package.zip bundles
 ├── requirements.txt / environment.yml     # Pinned Python / conda environments
 ├── .github/workflows/ci.yml               # CI: pytest + full deterministic reproduction
-├── tests/                                 # 25 pytest tests (model, chemistry, screening, cycle7 claims)
+├── tests/                                 # 26 pytest tests (model, chemistry, screening, figures, cycle7)
 ├── .gitignore                             # Excludes regenerable CSV dumps and rebuilt zips
 │
 ├── molecule_design/                       # Concrete small-molecule receptor design (BGOX-1)
@@ -299,7 +309,7 @@ Explicitly out of scope, and not fixable by more simulation:
 
 ### 3. Reproduce Everything
 ```bash
-./run_all.sh          # all 10 simulations + package rebuild + 25 tests
+./run_all.sh          # all 10 simulations + overview figure + package rebuild + 26 tests
 ./run_all.sh --fast   # skips the slow cycle6 inverse-design sweep
 ```
 
@@ -390,7 +400,7 @@ Two things follow, and they reconcile this section with cycles 5–6:
 
 | Check | Result |
 |---|---|
-| `pytest tests/` | 25 passed |
+| `pytest tests/` | 26 passed |
 | `simulate.py` vs committed `results.json` | byte-identical values |
 | Mass balance, all engines (`simulate.py`, `simulate_v2.py`, `cycle7/`) | ≤ 1e-9 mmol, typically ~1e-15 |
 | `cycle3`–`cycle6` re-runs | reproduce committed JSON summaries |
