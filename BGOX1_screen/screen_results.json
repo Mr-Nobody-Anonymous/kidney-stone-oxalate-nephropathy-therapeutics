@@ -16,38 +16,38 @@
       "generated": 144,
       "converged": 144,
       "guanidinium_carbon_distance_A_min_median_max": [
-        8.1,
-        9.19,
-        9.596
+        7.64,
+        9.108,
+        9.607
       ],
       "minimum_interarm_N_distance_A_min_median_max": [
-        6.342,
-        6.895,
-        7.352
+        5.955,
+        6.878,
+        7.351
       ],
       "minimum_chain_O_to_guanidinium_N_distance_A_min_median_max": [
-        2.573,
-        2.753,
-        5.166
+        2.576,
+        2.844,
+        5.189
       ]
     },
     "78.4": {
       "generated": 144,
       "converged": 144,
       "guanidinium_carbon_distance_A_min_median_max": [
-        5.825,
-        8.057,
-        8.973
+        5.811,
+        8.228,
+        8.972
       ],
       "minimum_interarm_N_distance_A_min_median_max": [
-        4.148,
+        4.149,
         6.022,
-        6.913
+        6.895
       ],
       "minimum_chain_O_to_guanidinium_N_distance_A_min_median_max": [
-        3.432,
-        5.312,
-        5.433
+        4.198,
+        5.326,
+        5.432
       ]
     }
   },

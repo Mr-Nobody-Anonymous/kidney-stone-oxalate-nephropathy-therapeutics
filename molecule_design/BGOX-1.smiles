@@ -1,1 +1,4 @@
-NC(=[NH2+])NCc1cc(CNC(N)=[NH2+])cc(OCCOCCOCCO)c1 BGOX-1_hypothetical_module
+NC(=[NH2+])NCc1cc(CNC(N)=[NH2+])cc(OCCOCCOCCO)c1
+# BGOX-1_hypothetical_module — proposed dicationic receptor module, NOT validated medicine.
+# Line 1 is the canonical SMILES (C16H30N6O4+2). Lines starting with # are comments.
+# Fixed dication representation; pH-dependent speciation not computed.

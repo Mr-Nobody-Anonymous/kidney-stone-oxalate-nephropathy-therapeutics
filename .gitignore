@@ -49,3 +49,15 @@ venv.bak/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# --- Regenerable simulation artifacts (produced by ./run_all.sh) ---
+# These were previously Git LFS pointers, which made the repo unusable without
+# git-lfs installed. They are deterministic (fixed seeds) and cheap to rebuild,
+# so they are generated on demand instead of being versioned.
+scenario_results.csv
+cycle3/selected_holdout.csv
+cycle4/capture_scenarios.csv
+cycle6/interior_inputs.csv
+cycle6/test_outputs.csv
+next_steps/holdout_results.csv
+*.zip
